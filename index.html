@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191313">
+  <meta name="description" content="Mireglass Canticle is an original 2D pixel-art survival-horror game set in the drowned coastal town of Nacre Reach.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MIREGLASS CANTICLE — The tide remembers">
+  <meta property="og:description" content="A quiet town. A bell beneath the salt. Something is learning your voice.">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>MIREGLASS CANTICLE — The tide remembers</title>
+  <link rel="icon" id="pixel-favicon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="preloader" id="preloader" aria-label="Loading Mireglass Canticle" role="status">
+    <canvas id="preloader-canvas" width="160" height="90" aria-hidden="true"></canvas>
+    <p class="preloader__word">TUNING THE RECEIVER<span class="dot-pulse">...</span></p>
+    <div class="preloader__track"><span></span></div>
+  </div>
+
+  <div class="mature-notice" id="mature-notice" role="dialog" aria-modal="true" aria-labelledby="mature-title" hidden>
+    <div class="mature-notice__panel pixel-frame">
+      <div class="eyebrow">MOTHLINE WORKS / CONTENT NOTICE</div>
+      <h2 id="mature-title">THE WATER IS NOT EMPTY.</h2>
+      <p>Mireglass Canticle contains sustained dread, frightening imagery, peril, and themes of disappearance. It favors atmosphere over graphic violence.</p>
+      <button class="pixel-button pixel-button--bright" id="mature-dismiss" type="button">I UNDERSTAND <span aria-hidden="true">↗</span></button>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#home" aria-label="Mireglass Canticle home">
+      <span class="brand__mark" aria-hidden="true">◉</span>
+      <span class="brand__word">MIREGLASS<span>CANTICLE</span></span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+      <a href="#home" class="nav-link is-active">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#trailer" class="nav-link">Trailer</a>
+      <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#how-to-play" class="nav-link">How to Play</a>
+      <a href="#download" class="nav-link">How to Download</a>
+      <button class="scan-toggle" id="scan-toggle" type="button" aria-pressed="true"><span class="scan-toggle__glyph" aria-hidden="true">▥</span><span>CRT <b>ON</b></span></button>
+      <a class="nav-download" href="#download">Download <span aria-hidden="true">↘</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HOME / CINEMATIC HERO -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__scene-wrap" aria-hidden="true">
+        <canvas id="hero-scene" width="480" height="270"></canvas>
+        <canvas id="hero-lantern" width="480" height="270"></canvas>
+        <canvas id="hero-weather" width="480" height="270"></canvas>
+        <div class="hero__pixel-vignette"></div>
+      </div>
+      <div class="hero__grain" aria-hidden="true"></div>
+      <div class="hero__content">
+        <div class="hero__overline"><span class="signal-dot"></span> A SURVIVAL HORROR EXPERIENCE / IN DEVELOPMENT</div>
+        <div class="hero-logo" aria-label="Mireglass Canticle">
+          <span class="hero-logo__small">MOTHLINE WORKS PRESENTS</span>
+          <img class="hero-logo__image" id="wordmark-image" alt="Mireglass Canticle" data-fallback="0" hidden>
+          <h1 id="hero-title">MIREGLASS <span>CANTICLE</span></h1>
+          <span class="hero-logo__rule"><i></i> THE TIDE REMEMBERS <i></i></span>
+        </div>
+        <p class="hero__tagline">A quiet town. A bell beneath the salt.<br><em>Something is learning your voice.</em></p>
+        <div class="hero__actions">
+          <a class="pixel-button pixel-button--bright" href="#trailer"><span class="play-glyph" aria-hidden="true">▶</span> Watch Trailer</a>
+          <a class="pixel-button pixel-button--outline" href="#download">Enter Nacre Reach <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
+      <div class="hero__coordinates" aria-hidden="true"><span>49° 08' N</span><span>THE OUTER REACH / LOW TIDE</span><span>02° 41' W</span></div>
+      <a class="scroll-cue" href="#about"><span class="scroll-cue__line"></span><span>DESCEND</span><span class="scroll-cue__arrow">↓</span></a>
+      <div class="hero__side-note" aria-hidden="true">DO NOT ANSWER THE BELL</div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker__track"><span>LOW TIDE / NO RETURN</span><b>✳</b><span>KEEP YOUR LANTERN LIT</span><b>✳</b><span>THE WATER KEEPS A RECORD</span><b>✳</b><span>LOW TIDE / NO RETURN</span><b>✳</b><span>KEEP YOUR LANTERN LIT</span><b>✳</b><span>THE WATER KEEPS A RECORD</span><b>✳</b></div></div>
+
+    <!-- ABOUT / STORY -->
+    <section class="section about-section" id="about" aria-labelledby="about-title">
+      <div class="section__texture section__texture--about" aria-hidden="true"></div>
+      <div class="section-shell">
+        <div class="section-kicker reveal"><span>01 / THE REACH</span><i></i><span>FIELD RECORD 0001</span></div>
+        <div class="about-intro">
+          <div class="about-intro__heading reveal"><p class="eyebrow">A PLACE LEFT BELOW THE WATERLINE</p><h2 class="section-title" id="about-title">SOME PLACES<br>DON'T <em>LET GO.</em></h2></div>
+          <div class="about-intro__copy reveal">
+            <p>Nacre Reach was built where the salt flats meet the black sea. When the old mines flooded, the town learned to live by the tide: shutters closed, lamps raised, names counted at dusk.</p>
+            <p>Now the water has begun to withdraw too far. It leaves streets exposed that were never mapped, and a bell can be heard beneath the parish stones. The missing return as voices first. Their footsteps come later.</p>
+            <p>You are a survey runner sent to mark a safe route inland. Your lantern is failing. Your map is lying. The sea is waiting for you to answer.</p>
+            <div class="about-stamp"><span class="stamp-ring">N.R.</span><span>ARCHIVE<br>SEALED 1986</span></div>
+          </div>
+        </div>
+
+        <div class="feature-grid" aria-label="Game features">
+          <article class="feature-card reveal"><div class="feature-card__icon"><canvas data-icon="lantern" width="64" height="64" aria-hidden="true"></canvas></div><div class="feature-card__number">01</div><h3>LIGHT IS A RESOURCE</h3><p>Every wick has a cost. Decide what deserves to be seen.</p></article>
+          <article class="feature-card reveal"><div class="feature-card__icon"><canvas data-icon="map" width="64" height="64" aria-hidden="true"></canvas></div><div class="feature-card__number">02</div><h3>THE MAP CAN LIE</h3><p>Read the waterline, mark your route, and trust landmarks over ink.</p></article>
+          <article class="feature-card reveal"><div class="feature-card__icon"><canvas data-icon="key" width="64" height="64" aria-hidden="true"></canvas></div><div class="feature-card__number">03</div><h3>SCARCITY HAS TEETH</h3><p>Small inventories make every tool and detour a decision.</p></article>
+          <article class="feature-card reveal"><div class="feature-card__icon"><canvas data-icon="radio" width="64" height="64" aria-hidden="true"></canvas></div><div class="feature-card__number">04</div><h3>VOICES IN THE STATIC</h3><p>Listen for patterns. A familiar voice is not proof of a familiar person.</p></article>
+          <article class="feature-card reveal"><div class="feature-card__icon"><canvas data-icon="door" width="64" height="64" aria-hidden="true"></canvas></div><div class="feature-card__number">05</div><h3>HIDE, DON'T HUNT</h3><p>Break line of sight, close a door, and let the dark pass you by.</p></article>
+          <article class="feature-card reveal"><div class="feature-card__icon"><canvas data-icon="bell" width="64" height="64" aria-hidden="true"></canvas></div><div class="feature-card__number">06</div><h3>THE TIDE KEEPS TIME</h3><p>Routes open and vanish with the water. The safest way is rarely the shortest.</p></article>
+        </div>
+
+        <!-- CHARACTER SELECTOR -->
+        <div class="subsection-heading reveal"><div><p class="eyebrow">PEOPLE / THINGS / UNFINISHED BUSINESS</p><h3>THE ONES WHO <em>REMAIN</em></h3></div><span class="subsection-heading__aside">PERSONNEL INDEX / 06</span></div>
+        <figure class="character-roster reveal user-art-slot user-art-slot--roster" data-image-slot-container>
+          <img src="assets/img/characters/roster-lineup.png" data-user-art alt="Six-character lineup for Mireglass Canticle" loading="eager" fetchpriority="high" decoding="async" width="1600" height="480">
+          <div class="user-art-empty"><span>OPTIONAL GROUP ART / SIX-FIGURE LINEUP</span><strong>YOUR CHARACTER LINEUP GOES HERE</strong><small>ADD: assets/img/characters/roster-lineup.png</small></div>
+          <figcaption><span>PERSONNEL / 04 HUMANS</span><i></i><span>SPECIMENS / 02 ENTITIES</span></figcaption>
+        </figure>
+        <div class="character-console reveal">
+          <div class="character-console__portrait pixel-frame user-art-slot user-art-slot--portrait" data-image-slot-container>
+            <img id="character-portrait" src="assets/img/characters/portraits/mara-venn.png" data-user-art alt="Mara Venn character artwork placeholder" width="256" height="384" decoding="async">
+            <div class="user-art-empty"><span id="portrait-slot-number">CHARACTER ART / 01</span><strong id="portrait-slot-name">MARA VENN</strong><small id="portrait-slot-path">ADD: assets/img/characters/portraits/mara-venn.png</small></div>
+            <div class="portrait-scan" aria-hidden="true"></div><span class="portrait-corner portrait-corner--tl"></span><span class="portrait-corner portrait-corner--br"></span><div class="portrait-label" id="portrait-label">SUBJECT 01 / MARA VENN</div>
+          </div>
+          <div class="character-console__details">
+            <div class="character-console__topline"><span id="character-type">HUMAN / PLAYABLE</span><span id="character-index">01 — 06</span></div>
+            <h4 id="character-name">MARA VENN</h4>
+            <p class="character-role" id="character-role">Survey runner / reluctant guide</p>
+            <p class="character-bio" id="character-bio">Mara knows how to read a coastline by the debris it leaves behind. She returned to Nacre Reach to find her brother's last survey marker—and found her own handwriting on it.</p>
+            <blockquote id="character-quote">“If the map changes, mark the ground. If the ground changes… keep moving.”</blockquote>
+            <div class="stat-list" id="character-stats" aria-label="Character attributes"></div>
+            <div class="character-switcher" id="character-switcher" aria-label="Choose one of the six character designs">
+              <button class="character-chip is-selected" type="button" data-character="0" aria-label="Select Mara Venn" aria-pressed="true">
+                <span class="character-chip__art user-art-slot user-art-slot--thumb" data-image-slot-container>
+                  <img src="assets/img/characters/portraits/mara-venn.png" data-user-art alt="" width="128" height="192" loading="lazy" decoding="async">
+                  <span class="user-art-empty"><b>ADD</b><small>ART</small></span>
+                </span>
+                <span>MARA</span>
+              </button>
+              <button class="character-chip" type="button" data-character="1" aria-label="Select Edda Quill" aria-pressed="false">
+                <span class="character-chip__art user-art-slot user-art-slot--thumb" data-image-slot-container>
+                  <img src="assets/img/characters/portraits/edda-quill.png" data-user-art alt="" width="128" height="192" loading="lazy" decoding="async">
+                  <span class="user-art-empty"><b>ADD</b><small>ART</small></span>
+                </span>
+                <span>EDDA</span>
+              </button>
+              <button class="character-chip" type="button" data-character="2" aria-label="Select Oren Pike" aria-pressed="false">
+                <span class="character-chip__art user-art-slot user-art-slot--thumb" data-image-slot-container>
+                  <img src="assets/img/characters/portraits/oren-pike.png" data-user-art alt="" width="128" height="192" loading="lazy" decoding="async">
+                  <span class="user-art-empty"><b>ADD</b><small>ART</small></span>
+                </span>
+                <span>OREN</span>
+              </button>
+              <button class="character-chip" type="button" data-character="3" aria-label="Select Sister Vale" aria-pressed="false">
+                <span class="character-chip__art user-art-slot user-art-slot--thumb" data-image-slot-container>
+                  <img src="assets/img/characters/portraits/sister-vale.png" data-user-art alt="" width="128" height="192" loading="lazy" decoding="async">
+                  <span class="user-art-empty"><b>ADD</b><small>ART</small></span>
+                </span>
+                <span>VALE</span>
+              </button>
+              <button class="character-chip" type="button" data-character="4" aria-label="Select The Brine Witness" aria-pressed="false">
+                <span class="character-chip__art user-art-slot user-art-slot--thumb" data-image-slot-container>
+                  <img src="assets/img/characters/portraits/brine-witness.png" data-user-art alt="" width="128" height="192" loading="lazy" decoding="async">
+                  <span class="user-art-empty"><b>ADD</b><small>ART</small></span>
+                </span>
+                <span>WITNESS</span>
+              </button>
+              <button class="character-chip" type="button" data-character="5" aria-label="Select The Bellwether" aria-pressed="false">
+                <span class="character-chip__art user-art-slot user-art-slot--thumb" data-image-slot-container>
+                  <img src="assets/img/characters/portraits/bellwether.png" data-user-art alt="" width="128" height="192" loading="lazy" decoding="async">
+                  <span class="user-art-empty"><b>ADD</b><small>ART</small></span>
+                </span>
+                <span>BELL</span>
+              </button>
+            </div>
+        </div>
+
+        <!-- WORLD MAP -->
+        <div class="subsection-heading reveal map-heading">
+          <div><p class="eyebrow">CARTOGRAPHY / TIDAL DISTRICT</p><h3>THE REACH IS <em>CHANGING</em></h3></div>
+          <span class="subsection-heading__aside map-instruction" id="map-instruction" aria-live="polite">CHOOSE A NUMBERED MARKER</span>
+        </div>
+        <div class="world-console reveal">
+          <div class="world-map pixel-frame user-art-slot user-art-slot--map" id="world-map" data-image-slot-container role="group" aria-label="Interactive map of Nacre Reach">
+            <img id="world-map-image" class="world-map__image" src="assets/img/maps/nacre-reach-map.png" data-user-art alt="Illustrated map of Nacre Reach with six selectable districts" width="960" height="540" loading="eager" decoding="async">
+            <div class="user-art-empty"><span>WORLD MAP / USER ART SLOT</span><strong>ADD YOUR NACRE REACH MAP</strong><small>ADD: assets/img/maps/nacre-reach-map.png</small><small>RECOMMENDED: 960 × 540 PX / 16:9 PNG</small></div>
+            <button class="map-marker is-current" type="button" data-location="0" style="--mx:15%;--my:64%" aria-label="Inspect Lantern Quay" aria-controls="location-readout" aria-pressed="true" title="Lantern Quay"><span>01</span></button>
+            <button class="map-marker" type="button" data-location="1" style="--mx:46%;--my:37%" aria-label="Inspect Saltglass Parish" aria-controls="location-readout" aria-pressed="false" title="Saltglass Parish"><span>02</span></button>
+            <button class="map-marker" type="button" data-location="2" style="--mx:75%;--my:36%" aria-label="Inspect The Drowned Works" aria-controls="location-readout" aria-pressed="false" title="The Drowned Works"><span>03</span></button>
+            <button class="map-marker" type="button" data-location="3" style="--mx:77%;--my:67%" aria-label="Inspect Wicker Marsh" aria-controls="location-readout" aria-pressed="false" title="Wicker Marsh"><span>04</span></button>
+            <button class="map-marker" type="button" data-location="4" style="--mx:46%;--my:81%" aria-label="Inspect Low Choir Tunnels" aria-controls="location-readout" aria-pressed="false" title="Low Choir Tunnels"><span>05</span></button>
+            <button class="map-marker" type="button" data-location="5" style="--mx:88%;--my:82%" aria-label="Inspect The Listening Shoal" aria-controls="location-readout" aria-pressed="false" title="The Listening Shoal"><span>06</span></button>
+            <div class="map-compass" aria-hidden="true">N<br><span>▲</span></div>
+            <div class="map-scale" aria-hidden="true">0 ━━━━━ 400 M</div>
+          </div>
+          <div class="world-readout" id="location-readout" role="region" aria-label="Selected map location" aria-live="polite" aria-atomic="true" tabindex="-1">
+            <div class="world-readout__head"><span>LOCATION FILE</span><span id="location-id">NR / 01</span></div>
+            <div class="world-readout__symbol"><canvas id="location-icon" width="64" height="64" aria-hidden="true"></canvas></div>
+            <p class="eyebrow" id="location-zone">WESTERN BREAKWATER</p>
+            <h4 id="location-name">LANTERN QUAY</h4>
+            <p id="location-description">A row of shuttered fish houses and leaning signal posts. The last safe landing—provided you arrive before the second bell.</p>
+            <div class="danger-readout"><span>DANGER INDEX</span><strong id="location-danger">02 / 05</strong><div class="danger-bars" id="danger-bars" aria-label="Danger level 2 out of 5"><i class="is-lit"></i><i class="is-lit"></i><i></i><i></i><i></i></div></div>
+            <div class="world-readout__foot">TIDEMARK SURVEY / UNVERIFIED</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="section__texture section__texture--gallery" aria-hidden="true"></div>
+      <div class="section-shell">
+        <div class="section-kicker reveal"><span>02 / VISUAL RECORD</span><i></i><span>FRAGMENTS FROM THE REACH</span></div>
+        <div class="gallery-top reveal"><div><p class="eyebrow">STILL IMAGES / NO SIGNAL GUARANTEED</p><h2 class="section-title" id="gallery-title">A BEAUTIFUL<br><em>PLACE TO DROWN.</em></h2></div><p class="gallery-top__note">The archive is incomplete. Every recovered frame carries one detail that was not there the night before.</p></div>
+        <div class="gallery-filters reveal" role="tablist" aria-label="Filter gallery">
+          <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">ALL <span>12</span></button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="characters">CHARACTERS</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="maps">MAPS</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="backgrounds">BACKGROUNDS</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="concept">CONCEPT ART</button>
+        </div>
+        <div class="gallery-grid" id="gallery-grid" aria-live="polite">
+          <button class="gallery-item gallery-item--wide" type="button" data-index="0" data-category="backgrounds" aria-label="Open gallery image: The last light at Lantern Quay"><canvas width="320" height="180" data-gallery-canvas="0"></canvas><span class="gallery-item__caption"><b>01 / THE LAST LIGHT</b><small>LANTERN QUAY / 23:41</small></span></button>
+          <button class="gallery-item" type="button" data-index="1" data-category="characters" aria-label="Open gallery image: Mara Venn"><div class="gallery-user-slot user-art-slot" data-image-slot-container><img src="assets/img/characters/portraits/mara-venn.png" data-user-art alt="MARA VENN image slot" loading="lazy" decoding="async"><div class="user-art-empty"><strong>MARA VENN</strong><small>ADD CHARACTER ART</small></div></div><span class="gallery-item__caption"><b>02 / MARA VENN</b><small>PERSONNEL FILE / 01</small></span></button>
+          <button class="gallery-item" type="button" data-index="2" data-category="maps" aria-label="Open gallery image: The lowwater chart"><div class="gallery-user-slot user-art-slot" data-image-slot-container><img src="assets/img/maps/nacre-reach-map.png" data-user-art alt="LOWWATER CHART image slot" loading="lazy" decoding="async"><div class="user-art-empty"><strong>LOWWATER CHART</strong><small>ADD MAP ART</small></div></div><span class="gallery-item__caption"><b>03 / LOWWATER CHART</b><small>HAND-COPIED / UNDATED</small></span></button>
+          <button class="gallery-item gallery-item--tall" type="button" data-index="3" data-category="concept" aria-label="Open gallery image: The Brine Witness"><div class="gallery-user-slot user-art-slot" data-image-slot-container><img src="assets/img/characters/portraits/brine-witness.png" data-user-art alt="BRINE WITNESS image slot" loading="lazy" decoding="async"><div class="user-art-empty"><strong>BRINE WITNESS</strong><small>ADD CREATURE ART</small></div></div><span class="gallery-item__caption"><b>04 / THE BRINE WITNESS</b><small>DO NOT APPROACH THE SHORE</small></span></button>
+          <button class="gallery-item" type="button" data-index="4" data-category="backgrounds" aria-label="Open gallery image: Saltglass Parish"><canvas width="320" height="180" data-gallery-canvas="4"></canvas><span class="gallery-item__caption"><b>05 / SALTGLASS PARISH</b><small>THE BELL IS BELOW</small></span></button>
+          <button class="gallery-item" type="button" data-index="5" data-category="characters" aria-label="Open gallery image: Edda Quill"><div class="gallery-user-slot user-art-slot" data-image-slot-container><img src="assets/img/characters/portraits/edda-quill.png" data-user-art alt="EDDA QUILL image slot" loading="lazy" decoding="async"><div class="user-art-empty"><strong>EDDA QUILL</strong><small>ADD CHARACTER ART</small></div></div><span class="gallery-item__caption"><b>06 / EDDA QUILL</b><small>FERRY KEEPER / 02</small></span></button>
+          <button class="gallery-item gallery-item--wide" type="button" data-index="6" data-category="maps" aria-label="Open gallery image: The drowned works"><div class="gallery-user-slot user-art-slot" data-image-slot-container><img src="assets/img/maps/drowned-works-map.png" data-user-art alt="DROWNED WORKS MAP image slot" loading="lazy" decoding="async"><div class="user-art-empty"><strong>DROWNED WORKS MAP</strong><small>ADD MAP ART</small></div></div><span class="gallery-item__caption"><b>07 / THE DROWNED WORKS</b><small>INDUSTRIAL DISTRICT / EAST</small></span></button>
+          <button class="gallery-item" type="button" data-index="7" data-category="concept" aria-label="Open gallery image: The Bellwether"><div class="gallery-user-slot user-art-slot" data-image-slot-container><img src="assets/img/characters/portraits/bellwether.png" data-user-art alt="BELLWETHER image slot" loading="lazy" decoding="async"><div class="user-art-empty"><strong>BELLWETHER</strong><small>ADD CREATURE ART</small></div></div><span class="gallery-item__caption"><b>08 / THE BELLWETHER</b><small>RECORDED AT LOW TIDE</small></span></button>
+          <button class="gallery-item" type="button" data-index="8" data-category="backgrounds" aria-label="Open gallery image: Wicker Marsh"><canvas width="320" height="180" data-gallery-canvas="8"></canvas><span class="gallery-item__caption"><b>09 / WICKER MARSH</b><small>FOG DENSITY / SEVERE</small></span></button>
+          <button class="gallery-item" type="button" data-index="9" data-category="characters" aria-label="Open gallery image: Oren Pike"><div class="gallery-user-slot user-art-slot" data-image-slot-container><img src="assets/img/characters/portraits/oren-pike.png" data-user-art alt="OREN PIKE image slot" loading="lazy" decoding="async"><div class="user-art-empty"><strong>OREN PIKE</strong><small>ADD CHARACTER ART</small></div></div><span class="gallery-item__caption"><b>10 / OREN PIKE</b><small>BREAKWATER RIGGER / 03</small></span></button>
+          <button class="gallery-item" type="button" data-index="10" data-category="characters" aria-label="Open gallery image: Sister Vale"><div class="gallery-user-slot user-art-slot" data-image-slot-container><img src="assets/img/characters/portraits/sister-vale.png" data-user-art alt="SISTER VALE image slot" loading="lazy" decoding="async"><div class="user-art-empty"><strong>SISTER VALE</strong><small>ADD CHARACTER ART</small></div></div><span class="gallery-item__caption"><b>11 / SISTER VALE</b><small>PARISH LISTENER / 04</small></span></button>
+          <button class="gallery-item gallery-item--wide" type="button" data-index="11" data-category="backgrounds" aria-label="Open gallery image: The listening shoal"><canvas width="320" height="180" data-gallery-canvas="11"></canvas><span class="gallery-item__caption"><b>12 / THE LISTENING SHOAL</b><small>THE WATER IS QUIET HERE</small></span></button>
+        </div>
+        <p class="gallery-footnote"><span class="signal-dot"></span> ALL RECOVERED IMAGES ARE PRESENTED WITHOUT COLOUR CORRECTION.</p>
+      </div>
+    </section>
+
+
+    <!-- OFFICIAL TRAILER SLOT: add assets/video/trailer.mp4 when your trailer is ready -->
+    <section class="section trailer-section" id="trailer" aria-labelledby="trailer-title">
+      <div class="section__texture section__texture--trailer" aria-hidden="true"></div>
+      <div class="section-shell">
+        <div class="section-kicker reveal"><span>03 / OFFICIAL TRANSMISSION</span><i></i><span>VIDEO FILE / AWAITING SIGNAL</span></div>
+        <div class="trailer-heading reveal">
+          <div>
+            <p class="eyebrow">WHEN THE BELL RINGS, WATCH THE WATER.</p>
+            <h2 class="section-title" id="trailer-title">THE OFFICIAL<br><em>TRAILER.</em></h2>
+          </div>
+          <p class="trailer-heading__note">The signal is not here yet. The player is ready; place your finished trailer in the video folder and it will appear here.</p>
+        </div>
+        <div class="official-trailer-frame pixel-frame reveal">
+          <div class="official-trailer-bar"><span><i class="signal-dot"></i> MIREGLASS CANTICLE / VIDEO FEED</span><span>16:9 / MP4</span></div>
+          <div class="official-trailer-screen">
+            <video id="official-trailer" controls playsinline preload="metadata" aria-label="Official Mireglass Canticle trailer">
+              <source src="assets/video/trailer.mp4" type="video/mp4">
+              Your browser does not support HTML video. Add a modern browser to watch the trailer.
+            </video>
+            <div class="official-trailer-placeholder" id="trailer-placeholder">
+              <span class="trailer-placeholder__play" aria-hidden="true">▶</span>
+              <strong>TRAILER SLOT / READY</strong>
+              <span>ADD YOUR VIDEO FILE TO BEGIN</span>
+            </div>
+          </div>
+          <div class="official-trailer-foot">
+            <span>EXPECTED FILE: <b>assets/video/trailer.mp4</b></span>
+            <span>H.264 MP4 / 1920 × 1080 RECOMMENDED</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO PLAY -->
+    <section class="section play-section" id="how-to-play" aria-labelledby="play-title">
+      <div class="section__texture section__texture--play" aria-hidden="true"></div>
+      <div class="section-shell">
+        <div class="section-kicker reveal"><span>04 / FIELD MANUAL</span><i></i><span>READ BEFORE NIGHTFALL</span></div>
+        <div class="play-heading reveal"><div><p class="eyebrow">SURVIVAL IS A SERIES OF SMALL DECISIONS</p><h2 class="section-title" id="play-title">LEARN THE<br><em>WATER'S RULES.</em></h2></div><div class="play-heading__mark">NR<span>06</span></div></div>
+        <div class="manual-console reveal">
+          <div class="manual-tabs" role="tablist" aria-label="Field manual sections">
+            <button class="manual-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="manual-panel" data-manual="basics">BASICS</button>
+            <button class="manual-tab" type="button" role="tab" aria-selected="false" aria-controls="manual-panel" data-manual="controls">CONTROLS</button>
+            <button class="manual-tab" type="button" role="tab" aria-selected="false" aria-controls="manual-panel" data-manual="survival">SURVIVAL TIPS</button>
+            <button class="manual-tab" type="button" role="tab" aria-selected="false" aria-controls="manual-panel" data-manual="bestiary">BESTIARY</button>
+          </div>
+          <div class="manual-panel" id="manual-panel" role="tabpanel" tabindex="0">
+            <div class="basics-grid" data-manual-content="basics">
+              <article class="manual-step"><span class="manual-step__number">01</span><canvas data-icon="lantern" width="64" height="64" aria-hidden="true"></canvas><h3>KEEP A SMALL FLAME</h3><p>Lantern oil is rare. Turn the wick down when crossing familiar ground and shield it when the wind rises.</p></article>
+              <article class="manual-step"><span class="manual-step__number">02</span><canvas data-icon="map" width="64" height="64" aria-hidden="true"></canvas><h3>MARK WHAT MOVES</h3><p>Use chalk to mark safe doors and changed routes. A mark that returns in a new place is a warning.</p></article>
+              <article class="manual-step"><span class="manual-step__number">03</span><canvas data-icon="ear" width="64" height="64" aria-hidden="true"></canvas><h3>LISTEN BEFORE ENTERING</h3><p>Footsteps, dripping water, and radio clicks reveal what a room contains before you cross its threshold.</p></article>
+              <article class="manual-step"><span class="manual-step__number">04</span><canvas data-icon="lock" width="64" height="64" aria-hidden="true"></canvas><h3>BAR THE DOOR</h3><p>Some threats follow sound. A closed door buys time, but a blocked exit can become its own trap.</p></article>
+              <article class="manual-step"><span class="manual-step__number">05</span><canvas data-icon="tide" width="64" height="64" aria-hidden="true"></canvas><h3>WATCH THE WATERLINE</h3><p>Low tide opens shortcuts and exposes danger. Keep one route back to high ground in mind.</p></article>
+            </div>
+            <div class="controls-grid" data-manual-content="controls" hidden>
+              <div class="control-group"><p class="eyebrow">KEYBOARD + MOUSE</p><div class="key-row"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE</span></div><div class="key-row"><kbd>F</kbd><span>USE / INTERACT</span></div><div class="key-row"><kbd>SPACE</kbd><span>QUICK STEP</span></div><div class="key-row"><kbd>SHIFT</kbd><span>HOLD BREATH</span></div><div class="key-row"><kbd>Q</kbd><span>SWAP QUICK ITEM</span></div><div class="key-row"><kbd> TAB </kbd><span>INVENTORY / MAP</span></div><div class="key-row"><kbd>RMB</kbd><span>FOCUS LANTERN</span></div></div>
+              <div class="control-group"><p class="eyebrow">GAMEPAD</p><div class="pad-diagram"><div class="pad"><span class="pad__stick">✣</span><span class="pad__dpad">✚</span><b class="pad__a">A</b><b class="pad__b">B</b><b class="pad__x">X</b><b class="pad__y">Y</b><i class="pad__left">L</i><i class="pad__right">R</i></div></div><p class="control-note">Left stick / D-pad to move. A to interact. B to quick step. X to use selected item. Y to focus the lantern.</p></div>
+              <div class="control-group"><p class="eyebrow">MOBILE TOUCH</p><div class="touch-demo"><div class="touch-stick">✣<small>MOVE</small></div><div class="touch-actions"><b>USE</b><b>STEP</b><b>LAMP</b></div></div><p class="control-note">Left thumb steers. Right-side action buttons interact, evade, and focus the lantern. Tap the map tab to mark routes.</p></div>
+            </div>
+            <div class="survival-grid" data-manual-content="survival" hidden>
+              <article><span>TIP / 01</span><h3>NEVER SPEND THE LAST MATCH.</h3><p>A dark room can wait. A dead lantern cannot help you leave it.</p></article>
+              <article><span>TIP / 02</span><h3>THE FASTEST ROUTE IS LOUD.</h3><p>Running draws attention through floorboards and standing water. Walk when you can.</p></article>
+              <article><span>TIP / 03</span><h3>KEEP ONE SPACE EMPTY.</h3><p>Some objects are only useful after you discover what they fit. Leave room for the unexpected.</p></article>
+              <article><span>TIP / 04</span><h3>DON'T FOLLOW YOUR NAME.</h3><p>The Brine Witness repeats voices it has heard. It cannot know what you have not said aloud.</p></article>
+              <article><span>TIP / 05</span><h3>HIGH GROUND IS A PROMISE.</h3><p>Not a guarantee. Mark stairs, rooftops, and dry ledges before the tide turns.</p></article>
+              <article><span>TIP / 06</span><h3>THE BELL HAS A PATTERN.</h3><p>Count the gaps between strikes. The rhythm changes when a route is no longer safe.</p></article>
+            </div>
+            <div class="bestiary-grid" data-manual-content="bestiary" hidden>
+              <article class="bestiary-card"><div class="bestiary-card__art user-art-slot user-art-slot--bestiary" data-image-slot-container><img src="assets/img/characters/portraits/brine-witness.png" data-user-art alt="Brine Witness artwork placeholder" width="256" height="384"><div class="user-art-empty"><strong>ADD BRINE WITNESS ART</strong><small>portraits/brine-witness.png</small></div></div><div><span class="eyebrow">SPECIMEN 01 / SHORELINE MIMIC</span><h3>THE BRINE WITNESS</h3><p>It stands where the water meets the stone and borrows the last voice it heard. It advances when you answer. It falters when the lantern is turned toward its reflection.</p><div class="weakness"><b>BEHAVIOUR</b><span>VOICE-LURE / SLOW PURSUIT</span><b>WEAKNESS</b><span>REFLECTED LIGHT / SILENCE</span></div></div></article>
+              <article class="bestiary-card"><div class="bestiary-card__art user-art-slot user-art-slot--bestiary" data-image-slot-container><img src="assets/img/characters/portraits/bellwether.png" data-user-art alt="Bellwether artwork placeholder" width="256" height="384"><div class="user-art-empty"><strong>ADD BELLWETHER ART</strong><small>portraits/bellwether.png</small></div></div><div><span class="eyebrow">SPECIMEN 02 / SUBTERRANEAN HERALD</span><h3>THE BELLWETHER</h3><p>A tall shape wrapped in netting and rusted chimes. It does not see; it listens for the clink of carried metal and the rhythm of hurried steps.</p><div class="weakness"><b>BEHAVIOUR</b><span>SOUND-TRACKING / AMBUSH</span><b>WEAKNESS</b><span>SOFT GROUND / DISTRACTION</span></div></div></article>
+            </div>
+          </div>
+        </div>
+        <div class="faq-block reveal">
+          <div class="faq-heading"><p class="eyebrow">QUESTIONS FROM THE DRY SIDE</p><h3>BEFORE YOU <em>DESCEND</em></h3></div>
+          <div class="faq-list">
+            <details><summary>Is Mireglass Canticle a combat-focused horror game?<span>+</span></summary><p>No. The core loop is exploration, resource management, hiding, and route planning. Defensive tools create openings rather than turning encounters into fights.</p></details>
+            <details><summary>How long is the story?<span>+</span></summary><p>The intended first playthrough is approximately 6–8 hours, with optional records, alternate paths, and multiple endings to uncover.</p></details>
+            <details><summary>Can I play with a controller or on a phone?<span>+</span></summary><p>Yes. Controller support is planned for PC, and the mobile version is designed around a dedicated touch layout.</p></details>
+            <details><summary>Will there be accessibility options?<span>+</span></summary><p>Planned options include remappable controls, text-size settings, reduced flicker, high-contrast interaction marks, and adjustable audio cues.</p></details>
+            <details><summary>Is the game available now?<span>+</span></summary><p>Mireglass Canticle is currently in development. Platform availability and final specifications will be announced when confirmed.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="section download-section" id="download" aria-labelledby="download-title">
+      <div class="section-shell">
+        <div class="section-kicker reveal"><span>05 / CROSSING POINT</span><i></i><span>PLATFORM INFORMATION</span></div>
+        <div class="download-heading reveal"><p class="eyebrow">YOUR ROUTE BACK IS NOT GUARANTEED</p><h2 class="section-title" id="download-title">WHEN THE TIDE<br><em>GOES OUT.</em></h2><p>Prepare your lantern. The path into Nacre Reach will be announced when the signal is ready.</p></div>
+        <div class="platform-grid reveal">
+          <article class="platform-card"><div class="platform-card__head"><span>PLATFORM / 01</span><span class="platform-signal">● PLANNED</span></div><div class="platform-card__symbol platform-card__symbol--pc">▣</div><h3>WINDOWS PC</h3><p>Explore the Reach at your own pace with keyboard, mouse, or controller.</p><!-- TODO: Replace # with the official PC storefront URL when announced. --><a class="pixel-button pixel-button--bright platform-link" href="#" data-platform="Windows PC">COMING SOON <span>↗</span></a><small>STORE PAGE NOT YET LIVE</small></article>
+          <article class="platform-card platform-card--featured"><div class="platform-card__head"><span>PLATFORM / 02</span><span class="platform-signal">● PLANNED</span></div><div class="platform-card__symbol platform-card__symbol--android">▤</div><h3>ANDROID</h3><p>A dedicated touch interface built for a pocket-sized descent.</p><!-- TODO: Replace # with the official Android store URL when announced. --><a class="pixel-button pixel-button--bright platform-link" href="#" data-platform="Android">COMING SOON <span>↗</span></a><small>STORE PAGE NOT YET LIVE</small></article>
+          <article class="platform-card"><div class="platform-card__head"><span>PLATFORM / 03</span><span class="platform-signal">● PLANNED</span></div><div class="platform-card__symbol platform-card__symbol--ios">◈</div><h3>iOS</h3><p>Carry the field notes with you. Keep the sound on when the fog arrives.</p><!-- TODO: Replace # with the official iOS store URL when announced. --><a class="pixel-button pixel-button--bright platform-link" href="#" data-platform="iOS">COMING SOON <span>↗</span></a><small>STORE PAGE NOT YET LIVE</small></article>
+        </div>
+
+        <div class="requirements reveal">
+          <div class="requirements__heading"><div><p class="eyebrow">CURRENT DEVELOPMENT TARGET</p><h3>FIELD EQUIPMENT <em>REQUIREMENTS</em></h3></div><span>PC / WINDOWS 10+</span></div>
+          <div class="requirements__table-wrap"><table><thead><tr><th scope="col">COMPONENT</th><th scope="col">MINIMUM</th><th scope="col">RECOMMENDED</th></tr></thead><tbody>
+            <tr><th scope="row">OS</th><td>Windows 10 64-bit</td><td>Windows 11 64-bit</td></tr>
+            <tr><th scope="row">PROCESSOR</th><td>Intel Core i3-6100 / AMD FX-6300</td><td>Intel Core i5-8400 / AMD Ryzen 5 2600</td></tr>
+            <tr><th scope="row">MEMORY</th><td>4 GB RAM</td><td>8 GB RAM</td></tr>
+            <tr><th scope="row">GRAPHICS</th><td>Integrated graphics, OpenGL 3.3</td><td>Dedicated GPU, 2 GB VRAM</td></tr>
+            <tr><th scope="row">STORAGE</th><td>2 GB available space</td><td>2 GB SSD space</td></tr>
+          </tbody></table></div>
+          <p class="requirements__note">These are provisional development targets, not final certified requirements. Mobile specifications will be published once development targets are confirmed.</p>
+        </div>
+
+        <div class="install-guide reveal"><div class="install-guide__intro"><p class="eyebrow">THREE STEPS / ONE WAY DOWN</p><h3>YOUR FIRST<br><em>ARRIVAL.</em></h3></div><div class="install-step"><b>01</b><h4>CHOOSE YOUR SHORE</h4><p>Pick your platform when its official store page becomes available.</p></div><div class="install-step"><b>02</b><h4>CHECK YOUR GEAR</h4><p>Review the published requirements and leave room for the field notes.</p></div><div class="install-step"><b>03</b><h4>FOLLOW THE LIGHT</h4><p>Install, lower the volume only if you must, and begin at Lantern Quay.</p></div></div>
+
+        <div class="signup-panel pixel-frame reveal">
+          <div class="signup-panel__copy"><p class="eyebrow">FIELD TRANSMISSION / OPT-IN</p><h3>LET THE <em>LIGHT</em><br>FIND YOU.</h3><p>Get development notes, release updates, and recovered records from Nacre Reach. No false distress calls.</p></div>
+          <form class="signup-form" id="signup-form" novalidate>
+            <label for="signup-email">EMAIL ADDRESS</label>
+            <div class="signup-form__row"><input id="signup-email" name="email" type="email" placeholder="you@somewhere.safe" autocomplete="email" required><button class="pixel-button pixel-button--bright" type="submit">TRANSMIT <span>↗</span></button></div>
+            <p class="signup-form__message" id="signup-message" role="status" aria-live="polite">Front-end preview only. No email is sent or stored.</p>
+            <label class="consent-label"><input type="checkbox" id="signup-consent" required><span>I agree to receive Mireglass Canticle development updates.</span></label>
+          </form>
+        </div>
+        <div class="social-row reveal"><span>FIND THE SIGNAL</span><a href="#" aria-label="Mireglass Canticle on Bluesky (placeholder)" data-social="Bluesky">BLUESKY ↗</a><a href="#" aria-label="Mireglass Canticle on Instagram (placeholder)" data-social="Instagram">INSTAGRAM ↗</a><a href="#" aria-label="Mireglass Canticle on YouTube (placeholder)" data-social="YouTube">YOUTUBE ↗</a><a href="#" aria-label="Mireglass Canticle on Discord (placeholder)" data-social="Discord">DISCORD ↗</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top"><a class="brand brand--footer" href="#home"><span class="brand__mark" aria-hidden="true">◉</span><span class="brand__word">MIREGLASS<span>CANTICLE</span></span></a><p>THE TIDE REMEMBERS.<br>SO SHOULD YOU.</p><a class="back-top" href="#home">BACK TO SURFACE ↑</a></div>
+    <div class="footer-bottom"><span>© 2026 MOTHLINE WORKS. ALL CHARACTERS AND EVENTS ARE FICTIONAL.</span><span>BUILT FROM PIXELS / SEALED BY SALT</span><span>VER. 0.9.6 — FIELD BUILD</span></div>
+  </footer>
+
+
+  <!-- GALLERY LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image viewer" hidden>
+    <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close gallery">×</button>
+    <button class="lightbox__arrow lightbox__arrow--prev" id="lightbox-prev" type="button" aria-label="Previous image">←</button>
+    <figure class="lightbox__figure">
+      <canvas id="lightbox-canvas" width="320" height="180"></canvas>
+      <div id="lightbox-image-slot" class="lightbox-image-slot user-art-slot" data-image-slot-container hidden><img id="lightbox-image" data-user-art alt=""><div class="user-art-empty"><strong>IMAGE SLOT EMPTY</strong><small>Add the listed image to its assets folder, then refresh.</small></div></div>
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox__arrow lightbox__arrow--next" id="lightbox-next" type="button" aria-label="Next image">→</button>
+    <div class="lightbox__count" id="lightbox-count">01 / 12</div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
